@@ -1,0 +1,23 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: wisecow-selfsigned-issuer
+  namespace: wisecow
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wisecow-tls-cert
+  namespace: wisecow
+spec:
+  secretName: wisecow-tls
+  duration: 2160h # 90d
+  renewBefore: 360h # 15d
+  commonName: wisecow.local
+  dnsNames:
+    - wisecow.local
+  issuerRef:
+    name: wisecow-selfsigned-issuer
+    kind: Issuer
